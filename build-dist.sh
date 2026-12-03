@@ -11,6 +11,9 @@ set -euo pipefail
 API_URL="${1:-}"
 
 cp index.html dist/index.html
+# Cover and author images live beside the page.
+rm -rf dist/media
+cp -r media dist/media
 
 if [[ -n "$API_URL" ]]; then
   python3 -c "
