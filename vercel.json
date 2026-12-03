@@ -1,5 +1,6 @@
 {
   "buildCommand": "bash build-dist.sh https://mbs-v8bxla.fly.dev",
   "outputDirectory": "dist",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "installCommand": "echo 'Static site: no install step needed'"
 }
