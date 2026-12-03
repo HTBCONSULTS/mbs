@@ -1058,13 +1058,14 @@ const API_BASE = '';
   }
   const frontTex = coverTexture('media/book-front.webp');
   const backTex = coverTexture('media/book-back.webp');
+  const spineTex = coverTexture('media/book-spine.webp');
 
   const spineColor = new THREE.Color(0x0a1520);
   const edgeColor = new THREE.Color(0xe7d9a8);
 
   const materials = [
     new THREE.MeshStandardMaterial({color:spineColor, roughness:0.35, metalness:0.15}),
-    new THREE.MeshStandardMaterial({color:spineColor, roughness:0.35, metalness:0.15}),
+    new THREE.MeshStandardMaterial({map:spineTex, roughness:0.3, metalness:0.15}),
     new THREE.MeshStandardMaterial({color:0x0a0a0a, roughness:0.4, metalness:0.2}),
     new THREE.MeshStandardMaterial({color:0x0a0a0a, roughness:0.4, metalness:0.2}),
     new THREE.MeshStandardMaterial({map:frontTex, roughness:0.32, metalness:0.18}),
