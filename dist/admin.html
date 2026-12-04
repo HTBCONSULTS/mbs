@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Waitlist emails — Mindset Before Skillset® admin</title>
+<style>
+  :root{--navy:#08131D;--gold:#C8A65A;--cream:#F0E8D6;--muted:rgba(240,232,214,.65);}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--navy);color:var(--cream);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6;}
+  main{max-width:720px;margin:0 auto;padding:2.5rem 5vw;}
+  h1{font-weight:500;margin:0 0 .3rem;}
+  .muted{color:var(--muted);font-size:.9rem;}
+  label{display:block;margin:1.2rem 0 .35rem;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);}
+  input,textarea{width:100%;padding:.75rem .9rem;border-radius:8px;border:1px solid rgba(200,166,90,.35);background:rgba(255,255,255,.05);color:var(--cream);font:inherit;}
+  textarea{min-height:260px;resize:vertical;}
+  .row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem;}
+  button{padding:.8rem 1.3rem;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:inherit;font-weight:600;cursor:pointer;}
+  button.primary{background:var(--gold);color:var(--navy);}
+  button:disabled{opacity:.5;cursor:wait;}
+  .stats{display:flex;gap:2rem;margin:1.5rem 0;padding:1rem 1.2rem;border:1px solid rgba(200,166,90,.25);border-radius:10px;}
+  .stats b{display:block;font-size:1.6rem;color:var(--cream);font-weight:500;}
+  #status{margin-top:1.2rem;min-height:1.5em;}
+  .err{color:#ff8a8a;} .ok{color:#9fe0a8;}
+  [hidden]{display:none !important;}
+</style>
+</head>
+<body>
+<main>
+  <h1>Waitlist emails</h1>
+  <p class="muted">Send book announcements, newsletters and launch updates to everyone on the Mindset Before Skillset® waitlist. Every email gets the subscriber's own unsubscribe link added at the bottom. People who unsubscribed are skipped.</p>
+
+  <form id="login">
+    <label for="token">Admin key</label>
+    <input id="token" type="password" autocomplete="current-password" required>
+    <div class="row"><button class="primary" type="submit">Open</button></div>
+  </form>
+
+  <section id="panel" hidden>
+    <div class="stats">
+      <div><span class="muted">Subscribed</span><b id="active">–</b></div>
+      <div><span class="muted">Unsubscribed</span><b id="unsub">–</b></div>
+    </div>
+    <form id="compose">
+      <label for="subject">Subject</label>
+      <input id="subject" maxlength="200" required>
+      <label for="message">Message</label>
+      <textarea id="message" required placeholder="Hi {name},&#10;&#10;Write your update here…"></textarea>
+      <p class="muted">Write <b>{name}</b> to greet each person by first name. Plain text; links are clickable in most email apps.</p>
+      <label for="testTo">Send a test to</label>
+      <input id="testTo" type="email" placeholder="you@example.com">
+      <div class="row">
+        <button type="button" id="testBtn">Send test</button>
+        <button type="submit" class="primary" id="sendBtn">Send to all subscribers</button>
+      </div>
+    </form>
+  </section>
+  <p id="status" role="status"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let key = sessionStorage.getItem('mbsAdminKey') || '';
+
+function say(text, cls) { $('status').textContent = text; $('status').className = cls || ''; }
+
+async function api(path, body) {
+  const res = await fetch('/api/admin/' + path, {
+    method: body ? 'POST' : 'GET',
+    headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || ('Request failed (' + res.status + ')'));
+  return data;
+}
+
+async function open() {
+  try {
+    const s = await api('stats');
+    sessionStorage.setItem('mbsAdminKey', key);
+    $('active').textContent = s.active; $('unsub').textContent = s.unsubscribed;
+    $('login').hidden = true; $('panel').hidden = false; say('');
+  } catch (e) { sessionStorage.removeItem('mbsAdminKey'); say(e.message, 'err'); }
+}
+
+$('login').addEventListener('submit', e => { e.preventDefault(); key = $('token').value.trim(); open(); });
+if (key) open();
+
+async function send(test) {
+  const subject = $('subject').value.trim(), message = $('message').value.trim();
+  if (!subject || !message) { say('Add a subject and a message first.', 'err'); return; }
+  const body = { subject, message };
+  if (test) {
+    body.test_email = $('testTo').value.trim();
+    if (!body.test_email) { say('Enter an address to send the test to.', 'err'); return; }
+  } else if (!confirm('Send "' + subject + '" to ' + $('active').textContent + ' subscribers? This cannot be undone.')) return;
+  $('testBtn').disabled = $('sendBtn').disabled = true; say('Sending…');
+  try {
+    const r = await api('broadcast', body);
+    say(test ? 'Test sent to ' + body.test_email + '.' : 'Sending to ' + r.queued + ' subscribers. It goes out about one per second, so it can take a few minutes.', 'ok');
+  } catch (e) { say(e.message, 'err'); }
+  finally { $('testBtn').disabled = $('sendBtn').disabled = false; }
+}
+$('testBtn').addEventListener('click', () => send(true));
+$('compose').addEventListener('submit', e => { e.preventDefault(); send(false); });
+</script>
+</body>
+</html>

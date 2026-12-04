@@ -3,7 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mindset Before Skillset — Oluwasegun Ajibola</title>
+<title>Mindset Before Skillset® — Oluwasegun Ajibola | Coming January 2027</title>
+<meta name="description" content="A book about who you become, and why it shapes what you can build. Mindset Before Skillset® by Oluwasegun Ajibola. Coming January 2027. Join the official book waitlist.">
+<link rel="canonical" href="https://www.mindsetbeforeskillset.com/">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="Mindset Before Skillset®">
+<meta property="og:url" content="https://www.mindsetbeforeskillset.com/">
+<meta property="og:title" content="Mindset Before Skillset® by Oluwasegun Ajibola — Coming January 2027">
+<meta property="og:description" content="A book about who you become, and why it shapes what you can build. Mindset Before Skillset® by Oluwasegun Ajibola. Coming January 2027. Join the official book waitlist.">
+<meta property="og:image" content="https://www.mindsetbeforeskillset.com/media/share.jpg">
+<meta property="og:image:secure_url" content="https://www.mindsetbeforeskillset.com/media/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mindset Before Skillset® book cover by Oluwasegun Ajibola">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mindset Before Skillset® by Oluwasegun Ajibola — Coming January 2027">
+<meta name="twitter:description" content="A book about who you become, and why it shapes what you can build. Mindset Before Skillset® by Oluwasegun Ajibola. Coming January 2027. Join the official book waitlist.">
+<meta name="twitter:image" content="https://www.mindsetbeforeskillset.com/media/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -484,6 +501,9 @@
     background:rgba(255,255,255,0.08);
   }
 
+  .form-group .consent{display:flex;gap:0.7rem;align-items:flex-start;text-align:left;color:var(--muted);font-size:0.82rem;line-height:1.55;cursor:pointer;}
+  .form-group .consent input{padding:0;width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--gold);}
+  .form-group .consent a,.footer-link{color:var(--gold);}
   .subscribe-btn{
     width:100%;
     padding:1rem;
@@ -629,7 +649,9 @@ h1{font-family:'Libre Baskerville', Georgia, serif; font-weight:700; letter-spac
 .author-badge{position:absolute; left:max(0px, calc(50% - 230px)); bottom:.5rem; display:grid; gap:2px; padding:.9rem 1.2rem; border-radius:12px; background:rgba(8,19,29,.86); border:1px solid rgba(200,166,90,.5); backdrop-filter:blur(8px); box-shadow:0 14px 40px rgba(0,0,0,.5);}
 .author-badge span{font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold);}
 .author-badge strong{font-family:'Libre Baskerville', Georgia, serif; color:var(--cream); font-size:1.05rem; font-weight:400;}
-.author-badge em{font-style:normal; font-size:.75rem; color:var(--muted);}
+.author-badge em{font-style:normal; font-size:.78rem; color:var(--muted);}
+.footer-cta .signoff{display:grid; gap:.35rem;}
+.footer-cta .signoff strong{font-family:'Libre Baskerville', Georgia, serif; color:var(--cream); font-size:1.25rem; font-weight:400;}
 .author-roles{list-style:none; display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 1.6rem; padding:0;}
 .author-roles li{font-size:.78rem; letter-spacing:.04em; color:var(--cream); padding:.4rem .85rem; border-radius:100px; border:1px solid rgba(200,166,90,.4); background:rgba(200,166,90,.07); transition:background .3s, color .3s;}
 .author-roles li:hover{background:var(--gold); color:var(--navy);}
@@ -651,6 +673,25 @@ h1{font-family:'Libre Baskerville', Georgia, serif; font-weight:700; letter-spac
   .philosophy,.areas{padding:4rem 6vw;}
   .book-hint{display:none;}
   .author-badge{left:0;}
+}
+footer{position:relative; z-index:10;}
+/* Phones and small tablets: one centred column, nothing wider than the screen. */
+@media (max-width:900px){
+  .content{align-items:center; text-align:center;}
+  .content .eyebrow{justify-content:center;}
+  .content .rule{margin-left:auto; margin-right:auto; background:linear-gradient(90deg, rgba(200,166,90,0), rgba(200,166,90,0.6), rgba(200,166,90,0));}
+  .content .desc{max-width:36rem; margin-left:auto; margin-right:auto;}
+  .cta-section,.areas > .kicker,.areas > h2,.author-content{text-align:center;}
+  .author-roles,.author-actions{justify-content:center;}
+  .cta-section .form-group{max-width:30rem; margin-left:auto; margin-right:auto;}
+}
+@media (max-width:600px){
+  .features-grid{grid-template-columns:minmax(0,1fr); gap:1.25rem; padding:2.5rem 6vw;}
+  .hero{padding-top:110px;}
+  .book-stage{height:48vh; min-height:340px;}
+  .cta{width:100%; justify-content:center;}
+  .footer-cta,.cta-section{padding-left:6vw; padding-right:6vw;}
+  .social-links{flex-wrap:wrap; gap:.8rem 1.4rem;}
 }
 @media (prefers-reduced-motion: reduce){.author-orbit{animation:none;}.reveal{opacity:1; transform:none;}}
 </style>
@@ -740,7 +781,7 @@ h1{font-family:'Libre Baskerville', Georgia, serif; font-weight:700; letter-spac
     <a href="#author">About Author</a>
     <a href="#updates">Updates</a>
     <a href="#contact">Contact</a>
-    <a href="#subscribe" class="nav-cta">SUBSCRIBE NOW</a>
+    <a href="#subscribe" class="nav-cta">JOIN THE WAITLIST</a>
   </nav>
 </header>
 
@@ -756,7 +797,7 @@ h1{font-family:'Libre Baskerville', Georgia, serif; font-weight:700; letter-spac
     </div>
 
     <div class="content">
-      <div class="eyebrow"><span class="dot"></span> A NEW BOOK BY OLUWASEGUN AJIBOLA</div>
+      <div class="eyebrow"><span class="dot"></span> COMING JANUARY 2027</div>
       <h1>
         <span class="line white">Mindset</span><span class="line gold">Before</span><span class="line white">Skillset</span>
       </h1>
@@ -764,9 +805,11 @@ h1{font-family:'Libre Baskerville', Georgia, serif; font-weight:700; letter-spac
       <p class="register">By <b>Oluwasegun Ajibola</b> — Leadership · Growth · Clarity</p>
       <div class="rule"></div>
       <p class="tagline">"Because who you become shapes what you can build."</p>
-      <p class="desc">Mindset Before Skillset is not just a book. It is a movement. It challenges how we think about success and reminds us that before we sharpen our skills, we must first strengthen our mindset.</p>
-      <p class="desc muted">This journey captures the power of identity, clarity, and the lessons that shape real leadership and purpose-driven success — written for thinkers, doers, and builders who believe progress begins in the mind long before it shows in results.</p>
-      <button class="cta" id="ctaBtn">Subscribe Now <span class="arrow">→</span></button>
+      <p class="desc">The way we think influences what we perceive, what we believe is possible and how we respond to the world around us.</p>
+      <p class="desc">Skills give us the ability to act, but mindset shapes the intention, judgement and purpose behind our actions. Knowledge alone does not guarantee wisdom, just as capability does not guarantee meaningful progress.</p>
+      <p class="desc muted">Mindset Before Skillset® is not about placing mindset above competence. It is a philosophy that recognises the importance of developing both intentionally, with the self-awareness to question our assumptions, the clarity to make better decisions and the discipline to translate knowledge into action.</p>
+      <p class="desc muted">True growth begins not only with learning something new, but with being willing to reconsider what we already know.</p>
+      <button class="cta" id="ctaBtn">Join the Waitlist <span class="arrow">→</span></button>
     </div>
   </section>
 
@@ -832,14 +875,14 @@ h1{font-family:'Libre Baskerville', Georgia, serif; font-weight:700; letter-spac
         <img src="media/author.webp" alt="Oluwasegun Ajibola, author of Mindset Before Skillset" width="900" height="1125" loading="lazy" decoding="async">
         <span class="author-glare" aria-hidden="true"></span>
       </div>
-      <div class="author-badge"><span>Author &amp; Founder</span><strong>Oluwasegun Ajibola</strong><em>HTB Consult · Mindset Before Skillset®</em></div>
+      <div class="author-badge"><strong>Oluwasegun Ajibola</strong><em>Author &amp; Founder, Mindset Before Skillset®</em><em>Founder &amp; Managing Director, HTB Consult</em></div>
     </div>
     
     <div class="author-content">
       <span class="kicker">The person behind the philosophy</span>
       <h2>About the Author</h2>
       <ul class="author-roles" aria-label="Roles">
-        <li>Business Analyst</li><li>Consultant</li><li>Entrepreneur</li><li>Lifelong Learner</li><li>Founder, HTB Consult</li>
+        <li>Business Analyst</li><li>Consultant</li><li>Entrepreneur</li><li>Lifelong Learner</li><li>Founder &amp; Managing Director, HTB Consult</li>
       </ul>
       <p>Oluwasegun Ajibola is a business transformation consultant, leadership educator, and founder of Mindset Before Skillset®, a movement dedicated to helping people build the thinking that drives lasting success. He is also the Managing Director of HTB Consult, a consultancy focused on business transformation, digital change, and professional development.</p>
       <p>With a career spanning business analysis, digital transformation, leadership, and organisational development, he has worked with professionals, businesses, and communities to solve complex problems and create meaningful change. Throughout that journey, one lesson has remained constant: technical skills may open doors, but mindset determines how far you go.</p>
@@ -847,7 +890,7 @@ h1{font-family:'Libre Baskerville', Georgia, serif; font-weight:700; letter-spac
       <p>His mission is simple: to help people become the kind of person capable of creating the life, career, and impact they desire.</p>
       <p>When he is not writing, speaking, or consulting, Oluwasegun is committed to building a global community of thinkers, leaders, and builders who believe that real transformation always begins in the mind.</p>
       <p><strong>Because who you become shapes what you can build.</strong></p></div>
-      <div class="author-actions"><button type="button" class="author-toggle" aria-expanded="false" aria-controls="authorMore">Read his story <span aria-hidden="true">+</span></button><a href="#subscribe" class="author-cta">Join the movement →</a></div>
+      <div class="author-actions"><button type="button" class="author-toggle" aria-expanded="false" aria-controls="authorMore">Read his story <span aria-hidden="true">+</span></button><a href="#subscribe" class="author-cta">Join the waitlist →</a></div>
     </div>
 
   </section>
@@ -858,23 +901,24 @@ h1{font-family:'Libre Baskerville', Georgia, serif; font-weight:700; letter-spac
   </section>
 
   <section class="cta-section" id="subscribe">
-    <h2>Join the Movement</h2>
+    <h2>Join the Official Book Waitlist</h2>
     <p>Be among the first to get early access, exclusive insights, and behind the scenes content before the official launch.</p>
     <form class="form-group">
       <input type="text" placeholder="Your Name" required>
       <input type="email" placeholder="Your Email Address" required>
-      <button type="submit" class="subscribe-btn">Subscribe Now</button>
+      <label class="consent"><input type="checkbox" name="consent" required> <span>I agree to receive emails from Mindset Before Skillset® about the book launch, newsletters and related updates. I can unsubscribe at any time using the link in every email. See our <a href="/privacy">Privacy Policy</a>.</span></label>
+      <button type="submit" class="subscribe-btn">Join the Waitlist</button>
     </form>
   </section>
 
   <section class="footer-cta">
-    <h2>Stay Tuned, <span class="gold">Your Mindset Journey Starts Soon.</span></h2>
-    <p>Oluwasegun Ajibola (Mr Wood) Author, <span class="gold">Mindset Before Skillset</span></p>
+    <h2>The Wait Is <span class="gold">Almost Over.</span></h2>
+    <p class="signoff"><strong>Oluwasegun Ajibola</strong><span>Author &amp; Founder, Mindset Before Skillset®</span><span>Founder &amp; Managing Director, HTB Consult</span></p>
   </section>
 </main>
 
 <footer>
-  <p>© 2025 Oluwasegun Ajibola | All Rights Reserved</p>
+  <p>© 2026 Oluwasegun Ajibola | All Rights Reserved · <a class="footer-link" href="/privacy">Privacy Policy</a></p>
   <div class="social-links">
     <a href="#">Facebook</a>
     <a href="#">Twitter</a>
@@ -1271,7 +1315,7 @@ document.querySelector('.form-group').addEventListener('submit', function(e){
   fetch(API_BASE + '/api/subscribe', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name: nameInput.value, email: emailInput.value })
+    body: JSON.stringify({ name: nameInput.value, email: emailInput.value, consent: form.querySelector('input[name="consent"]').checked })
   })
   .then(async (res) => {
     const data = await res.json().catch(() => ({}));
@@ -1315,4 +1359,3 @@ document.querySelector('.form-group').addEventListener('submit', function(e){
 </script>
 </body>
 </html>
-How to Execute Uploaded HTML File Content? - Manus

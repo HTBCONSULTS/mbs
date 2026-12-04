@@ -2,5 +2,9 @@
   "buildCommand": "bash build-dist.sh https://mbs-v8bxla.fly.dev",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "installCommand": "echo 'Static site: no install step needed'"
+  "installCommand": "echo 'Static site: no install step needed'",
+  "rewrites": [
+    { "source": "/unsubscribe", "destination": "https://mbs-v8bxla.fly.dev/api/unsubscribe" },
+    { "source": "/api/:path*", "destination": "https://mbs-v8bxla.fly.dev/api/:path*" }
+  ]
 }
