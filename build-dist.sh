@@ -10,7 +10,7 @@ set -euo pipefail
 
 API_URL="${1:-}"
 
-cp index.html dist/index.html
+cp index.html privacy.html admin.html dist/
 # Cover and author images live beside the page.
 rm -rf dist/media
 cp -r media dist/media
