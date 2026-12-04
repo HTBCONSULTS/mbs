@@ -676,6 +676,10 @@ h1{font-family:'Libre Baskerville', Georgia, serif; font-weight:700; letter-spac
 }
 footer{position:relative; z-index:10;}
 /* Centred sections at every screen size. */
+.content{align-items:center; text-align:center;}
+.content .eyebrow{justify-content:center;}
+.content .rule{margin-left:auto; margin-right:auto; background:linear-gradient(90deg, rgba(200,166,90,0), rgba(200,166,90,0.6), rgba(200,166,90,0));}
+.content .desc{max-width:36rem; margin-left:auto; margin-right:auto;}
 .cta-section,.areas > .kicker,.areas > h2,.author-content,.area-card{text-align:center;}
 .areas > h2{margin-left:auto; margin-right:auto;}
 .author-roles,.author-actions{justify-content:center;}
@@ -683,10 +687,6 @@ footer{position:relative; z-index:10;}
 .cta-section > p{max-width:40rem; margin-left:auto; margin-right:auto;}
 /* Phones and small tablets: one centred column, nothing wider than the screen. */
 @media (max-width:900px){
-  .content{align-items:center; text-align:center;}
-  .content .eyebrow{justify-content:center;}
-  .content .rule{margin-left:auto; margin-right:auto; background:linear-gradient(90deg, rgba(200,166,90,0), rgba(200,166,90,0.6), rgba(200,166,90,0));}
-  .content .desc{max-width:36rem; margin-left:auto; margin-right:auto;}
 }
 @media (max-width:600px){
   .features-grid{grid-template-columns:minmax(0,1fr); gap:1.25rem; padding:2.5rem 6vw;}
